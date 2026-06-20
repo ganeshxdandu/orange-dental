@@ -1,0 +1,1695 @@
+/* ==========================================================================
+   DESIGN SYSTEM & RESET
+   Orange Advanced Dental Clinic & Implant Centre
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Colors */
+  --color-white: #ffffff;
+  --color-soft-gray: #f5f5f5;
+  --color-charcoal: #171717;
+  --color-muted-gray: #737373;
+  --color-orange: #f97316;
+  --color-orange-hover: #ea580c;
+  --color-border: #e5e5e5;
+  --color-card-bg: #ffffff;
+
+  /* Typography */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --space-section: 9rem;
+  --space-container: 1200px;
+  --space-container-wide: 1400px;
+
+  /* Transitions */
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.25s ease;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-charcoal);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--color-muted-gray);
+  font-weight: 400;
+  font-size: 1.05rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Inline SVGs styling */
+.icon-svg {
+  vertical-align: middle;
+  flex-shrink: 0;
+  stroke-width: 2.5;
+}
+
+/* Remix Icons default styling */
+.icon-ri {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.trust-item .icon-ri {
+  color: var(--color-orange);
+  font-size: 1.25rem;
+}
+
+.trust-val-icon .icon-ri {
+  color: var(--color-orange);
+  font-size: 1.65rem;
+}
+
+.location-card-row .icon-ri {
+  color: var(--color-orange);
+  font-size: 1.35rem;
+  margin-right: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.footer-icon .icon-ri {
+  font-size: 1.35rem;
+}
+
+/* ==========================================================================
+   REUSABLE LAYOUT & UTILITIES
+   ========================================================================== */
+
+.container {
+  max-width: var(--space-container);
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.container-wide {
+  max-width: var(--space-container-wide);
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.section {
+  padding: var(--space-section) 0;
+  position: relative;
+}
+
+.section-dark {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.section-gray {
+  background-color: var(--color-soft-gray);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--color-orange);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-orange-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.btn-dark-outline {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.btn-dark-outline:hover {
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+  transform: translateY(-2px);
+}
+
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Badge */
+.tag {
+  display: inline-block;
+  background-color: rgba(249, 115, 22, 0.1);
+  color: var(--color-orange);
+  padding: 0.35rem 0.85rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+  width: max-content;
+}
+
+/* Asymmetric Section Header */
+.section-header-split {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4rem;
+  margin-bottom: 4.5rem;
+  align-items: end;
+}
+
+.section-title {
+  font-size: 3rem;
+  max-width: 580px;
+}
+
+.section-description {
+  font-size: 1.15rem;
+  max-width: 520px;
+  padding-bottom: 0.2rem;
+}
+
+/* Animation Classes: Resilient Reveal on Scroll */
+.reveal-up {
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.reveal-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   NAVIGATION HEADER
+   ========================================================================== */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.05);
+  z-index: 1000;
+  transition: var(--transition-fast);
+}
+
+.header-scrolled {
+  background-color: var(--color-white);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--color-charcoal);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.1;
+}
+
+.logo span {
+  color: var(--color-orange);
+}
+
+.logo-tagline {
+  font-size: 0.72rem;
+  color: var(--color-muted-gray);
+  font-family: var(--font-body);
+  font-weight: 400;
+  display: block;
+  margin-top: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-charcoal);
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-orange);
+  transition: var(--transition-fast);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-phone {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-charcoal);
+  display: flex;
+  align-items: center;
+}
+
+.nav-phone i {
+  color: var(--color-orange);
+  margin-right: 0.4rem;
+  font-size: 1.1rem;
+  vertical-align: middle;
+}
+
+.nav-phone:hover {
+  color: var(--color-orange);
+}
+
+.nav-mobile-cta {
+  display: none;
+}
+
+/* Mobile Nav Toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 6px;
+  width: 30px;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: var(--color-charcoal);
+  transition: var(--transition-fast);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.hero {
+  padding-top: calc(80px + 3.5rem);
+  padding-bottom: 5rem;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 4.3fr 5.7fr;
+  gap: 4.5rem;
+  align-items: stretch;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-title {
+  font-size: 3.8rem;
+  line-height: 1.1;
+  margin-bottom: 1.8rem;
+  font-weight: 800;
+}
+
+.hero-text {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin-bottom: 2.2rem;
+  max-width: 480px;
+}
+
+/* Hero Image Section - Premium Editorial Framing */
+.hero-image-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.hero-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.hero-image-wrapper:hover img {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   LOCAL TRUST STRIP
+   ========================================================================== */
+
+.trust-strip {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 2.5rem 0;
+  background-color: var(--color-white);
+}
+
+.trust-strip-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.trust-item .icon-svg {
+  color: var(--color-orange);
+}
+
+/* ==========================================================================
+   VISUAL STATEMENT SECTION (Full-Width Impact)
+   ========================================================================== */
+
+.visual-statement {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.statement-image-container {
+  width: 100%;
+  height: 65vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.statement-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.statement-image-container:hover img {
+  transform: scale(1.03);
+}
+
+.statement-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 6rem 0 4rem 0;
+  background: linear-gradient(to top, rgba(23, 23, 23, 0.9) 0%, rgba(23, 23, 23, 0) 100%);
+  color: var(--color-white);
+}
+
+.statement-title {
+  font-size: 3.5rem;
+  max-width: 800px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   VISUAL STORYTELLING: STEP INSIDE CLINIC
+   ========================================================================== */
+
+.storytelling-grid {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: 5.5rem;
+  align-items: stretch;
+}
+
+.storytelling-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 2rem;
+}
+
+.storytelling-subtitle {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-orange);
+}
+
+.storytelling-text {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.storytelling-image-wrapper {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 450px;
+}
+
+.storytelling-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.storytelling-image-wrapper:hover img {
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   WHY PATIENTS CHOOSE ORANGE (Asymmetric List Layout)
+   ========================================================================== */
+
+.why-us-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.why-us-intro {
+  position: sticky;
+  top: 120px;
+}
+
+.why-us-intro h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.why-us-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.why-card {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 2.2rem;
+}
+
+.why-card:last-child {
+  border-bottom: none;
+}
+
+.why-card-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.why-card-text {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   IMPLANT CENTERPIECE SECTION (Visually Priority Highlight)
+   ========================================================================== */
+
+.implant-centerpiece {
+  padding: 8.5rem 0;
+}
+
+.implant-grid {
+  display: grid;
+  grid-template-columns: 4.6fr 5.4fr;
+  gap: 5.5rem;
+  align-items: stretch;
+}
+
+.implant-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.implant-title {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  font-weight: 800;
+}
+
+.implant-description {
+  font-size: 1.15rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.implant-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  margin-bottom: 3.5rem;
+}
+
+.implant-feat-item {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+
+.implant-feat-number {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--color-orange);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.implant-feat-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.implant-feat-text {
+  font-size: 0.95rem;
+}
+
+.section-dark .implant-feat-text {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.implant-image-wrapper {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.implant-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.implant-image-wrapper:hover img {
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   TREATMENTS GRID & STREAMLINED LIST
+   ========================================================================== */
+
+.treatments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 5.5rem;
+}
+
+.treatment-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 3rem;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+}
+
+.treatment-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-orange);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+}
+
+.treatment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.treatment-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  max-width: 80%;
+}
+
+.treatment-card-desc {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.treatment-link {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.treatment-link:hover {
+  color: var(--color-charcoal);
+}
+
+/* Secondary Treatments List */
+.secondary-list-wrapper {
+  border-top: 1px solid var(--color-border);
+  padding-top: 4.5rem;
+}
+
+.secondary-title {
+  font-size: 1.8rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.secondary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  padding: 1.2rem;
+  background-color: var(--color-soft-gray);
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+
+.secondary-item:hover {
+  background-color: var(--color-white);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+  transform: translateY(-2px);
+}
+
+.secondary-bullet {
+  color: var(--color-orange);
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   MEET DR. NIKHIL REDDY (Content-First)
+   ========================================================================== */
+
+.doctor-wrapper {
+  display: grid;
+  grid-template-columns: 5.5fr 4.5fr;
+  gap: 5.5rem;
+  align-items: stretch;
+}
+
+.doctor-bio {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.doctor-title {
+  font-size: 3rem;
+  margin-bottom: 0.8rem;
+}
+
+.doctor-specialty {
+  font-size: 1.25rem;
+  color: var(--color-orange);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  margin-bottom: 2.2rem;
+}
+
+.doctor-academic {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  background-color: var(--color-soft-gray);
+  padding: 0.6rem 1.2rem;
+  border-radius: 2px;
+  margin-bottom: 2.2rem;
+  align-self: flex-start;
+}
+
+.doctor-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.doctor-philosophy {
+  border-left: 3px solid var(--color-orange);
+  padding-left: 2rem;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-charcoal);
+  margin-top: 1.5rem;
+}
+
+.doctor-image-wrapper {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Typography statement card instead of empty spaces */
+.doctor-statement-card {
+  background-color: var(--color-soft-gray);
+  padding: 4.5rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.doctor-statement-card::before {
+  content: "“";
+  font-family: var(--font-heading);
+  font-size: 10rem;
+  font-weight: 800;
+  color: rgba(249, 115, 22, 0.08);
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  line-height: 1;
+}
+
+.doctor-statement-title {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.doctor-statement-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* ==========================================================================
+   PATIENT TRUST / VERIFIED VALUES
+   ========================================================================== */
+
+.reviews-summary {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.reviews-summary h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.rating-badge-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 2.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.rating-subtitle {
+  font-size: 1.15rem;
+  color: var(--color-muted-gray);
+}
+
+.trust-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.trust-val-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 2.5rem;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+.trust-val-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+  border-color: var(--color-orange);
+}
+
+.trust-val-icon {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-orange);
+  display: flex;
+  align-items: center;
+}
+
+.trust-val-icon .icon-svg {
+  color: var(--color-orange);
+  stroke-width: 2;
+}
+
+.trust-val-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.trust-val-desc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   CLINIC GALLERY (Editorial Aspect Ratios)
+   ========================================================================== */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--color-soft-gray);
+  height: 350px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 3rem 2rem 1.5rem 2rem;
+  background: linear-gradient(to top, rgba(23, 23, 23, 0.8) 0%, rgba(23, 23, 23, 0) 100%);
+  color: var(--color-white);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: var(--transition-smooth);
+}
+
+.gallery-item:hover .gallery-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-caption h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.gallery-caption p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(23, 23, 23, 0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.lightbox.active {
+  display: flex;
+  opacity: 1;
+}
+
+.lightbox-content {
+  max-width: 90%;
+  max-height: 85%;
+  position: relative;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  color: var(--color-white);
+  font-size: 2rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.lightbox-caption {
+  color: var(--color-white);
+  text-align: center;
+  margin-top: 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   APPOINTMENT FORM
+   ========================================================================== */
+
+.booking-wrapper {
+  max-width: 750px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 4.5rem;
+  border-radius: 4px;
+}
+
+.booking-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.booking-header h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.form-group label {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-control {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.form-control:focus {
+  border-color: var(--color-orange);
+}
+
+.booking-success {
+  display: none;
+  background-color: rgba(249, 115, 22, 0.05);
+  border: 1px solid var(--color-orange);
+  padding: 2rem;
+  border-radius: 4px;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.booking-success h3 {
+  color: var(--color-orange);
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   LOCATION TRUST & CONTACT FOOTER
+   ========================================================================== */
+
+/* Location Highlight Section */
+.location-highlight-grid {
+  display: grid;
+  grid-template-columns: 4.5fr 5.5fr;
+  gap: 5.5rem;
+  align-items: stretch;
+}
+
+.location-highlight-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.location-card-detail {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+}
+
+.location-card-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.location-highlight-image-wrapper {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 450px;
+}
+
+.location-highlight-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.location-highlight-image-wrapper:hover img {
+  transform: scale(1.04);
+}
+
+/* Contact Footer Grid */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 5.5rem;
+  align-items: start;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-logo {
+  margin-bottom: 2.2rem;
+}
+
+.footer-contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  margin-bottom: 3.5rem;
+}
+
+.footer-detail-item {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.footer-icon {
+  color: var(--color-orange);
+  margin-top: 0.2rem;
+}
+
+.footer-icon .icon-svg {
+  stroke-width: 2;
+}
+
+.footer-detail-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.footer-phone-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-phone-links a {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.footer-phone-links a:hover {
+  color: var(--color-orange);
+}
+
+/* Map Embed Wrapper */
+.map-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Copyright Row */
+.copyright-row {
+  margin-top: 6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==========================================================================
+   FLOATING WHATSAPP CTA
+   ========================================================================== */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 35px;
+  right: 35px;
+  background-color: #25D366;
+  color: var(--color-white);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+  z-index: 1000;
+  font-size: 2rem;
+  transition: var(--transition-smooth);
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  :root {
+    --space-section: 7rem;
+  }
+  
+  .hero-title {
+    font-size: 3.2rem;
+  }
+  
+  .section-title {
+    font-size: 2.6rem;
+  }
+  
+  .implant-title {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  
+  .hero-content {
+    text-align: left;
+    align-items: flex-start;
+  }
+  
+  .hero-text {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  .hero-image-wrapper {
+    /* Defaults to HTML order: text content on top, image wrapper beneath */
+  }
+  
+  .hero-image-wrapper,
+  .storytelling-image-wrapper,
+  .implant-image-wrapper,
+  .location-highlight-image-wrapper {
+    min-height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  
+  .section-header-split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  
+  .section-title, .section-description {
+    max-width: 100%;
+  }
+  
+  .storytelling-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  
+  .storytelling-content {
+    padding-right: 0;
+  }
+  
+  .why-us-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  
+  .why-us-intro {
+    position: static;
+  }
+  
+  .implant-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  
+  .implant-image-wrapper {
+    /* Handled by group selector */
+  }
+  
+  .secondary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .doctor-wrapper {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  
+  .doctor-bio {
+    order: 2;
+  }
+  
+  .doctor-statement-card {
+    order: 1;
+    padding: 3rem;
+  }
+  
+  .trust-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  
+  .map-wrapper {
+    min-height: 300px;
+  }
+  
+  .location-highlight-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  
+  .gallery-grid .gallery-item:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+
+  .nav-phone-text {
+    display: none;
+  }
+  
+  .nav-phone i {
+    margin-right: 0;
+    font-size: 1.35rem;
+  }
+
+  .nav-mobile-cta {
+    display: block;
+    margin-top: 2rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.5rem;
+  }
+  
+  .nav-mobile-cta .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+  
+  .section-title,
+  .doctor-title,
+  .booking-header h2,
+  .reviews-summary h2,
+  .why-us-intro h2 {
+    font-size: 2.2rem;
+  }
+  
+  .implant-title {
+    font-size: 2.4rem;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+  
+  .nav-menu.active {
+    display: block;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    z-index: 999;
+    padding: 2.2rem;
+  }
+  
+  .nav-menu.active .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .nav-links {
+    display: none;
+  }
+  
+  .nav-toggle {
+    display: flex;
+  }
+  
+  .header-cta .btn {
+    display: none;
+  }
+  
+  .trust-strip-container {
+    justify-content: center;
+  }
+  
+  .statement-image-container {
+    height: 45vh;
+  }
+  
+  .statement-title {
+    font-size: 2.2rem;
+  }
+  
+  .treatments-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .treatment-card {
+    padding: 2.2rem;
+    min-height: auto;
+  }
+  
+  .booking-wrapper {
+    padding: 2.5rem;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .gallery-grid .gallery-item:last-child {
+    grid-column: span 1;
+  }
+  
+  .gallery-item {
+    height: 280px;
+  }
+  
+  .hero {
+    padding-top: calc(80px + 2rem);
+    padding-bottom: 3.5rem;
+  }
+  
+  .whatsapp-float {
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  .hero-title {
+    font-size: 1.85rem;
+  }
+  
+  .section-title,
+  .doctor-title,
+  .booking-header h2,
+  .reviews-summary h2,
+  .why-us-intro h2 {
+    font-size: 1.55rem;
+  }
+  
+  .implant-title {
+    font-size: 1.75rem;
+  }
+  
+  .statement-title {
+    font-size: 1.5rem;
+  }
+  
+  .treatment-name {
+    font-size: 1.3rem;
+  }
+  
+  .trust-val-title {
+    font-size: 1.1rem;
+  }
+
+  /* Body copy optimizations for small mobile viewports */
+  p,
+  .hero-text,
+  .storytelling-text,
+  .implant-description,
+  .doctor-text,
+  .doctor-philosophy,
+  .doctor-statement-text,
+  .rating-subtitle,
+  .secondary-item,
+  .why-card-text {
+    font-size: 1rem !important;
+    line-height: 1.5;
+  }
+  
+  .secondary-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .trust-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .btn-group {
+    flex-direction: row;
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  .btn-group .btn {
+    width: auto;
+    flex: 1;
+    padding: 0.8rem 0.5rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  
+  .logo {
+    font-size: 0.95rem;
+  }
+  
+  .logo-tagline {
+    font-size: 0.58rem;
+  }
+}
+
+/* Print Specific Overrides to guarantee everything shows on headless PDF/screenshots */
+@media print {
+  .reveal-up, .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
